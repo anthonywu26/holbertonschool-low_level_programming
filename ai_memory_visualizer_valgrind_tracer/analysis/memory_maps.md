@@ -65,7 +65,7 @@ In the interest of time, we summarise the timeline of the other functions to onl
 4. If malloc returns `NULL` the function returns.
 5. Otherwise, the loop tries to dereference `arr`, which is a pointer to a block of size `0`, which is undefined behaviour [see 7.24.3](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf).
 6. `allocate_numbers` completes. The return value `NULL` or `arr` is assigned to `nums` in `main`. The stack frame is removed and local variables `n`, `arr`, `i` are freed automatically.
-7. `main` accesses `nums` for both reading and writing (use-after-free).
+7. `main` accesses `nums` for both reading and writing (either a null pointer dereference (in case of 4.) or a dereference of pointer to block of size `0` (in case of 5.)). Both are undefined behaviour.
 
 ## Heap Example:
 
