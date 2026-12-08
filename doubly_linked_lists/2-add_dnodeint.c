@@ -2,7 +2,7 @@
 #include "lists.h"
 
 /**
- * add_dnodeint - adds a node to the end of the list
+ * add_dnodeint - adds a node to the start of the list
  * @head: pointer to head of list
  * @n: value in new node
  * Return: the address of the new element, or NULL if it failed
