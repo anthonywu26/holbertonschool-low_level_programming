@@ -58,12 +58,19 @@ int miller_rabin(int a, int exponent, int p, int64_t *cum_pow)
 	if (miller_rabin(a, exponent >> 1, p, cum_pow))
 		return (1);
 
-	if (*cum_pow != 1 && *cum_pow != p - 1)
+	if (*cum_pow != 1)
 	{
-		*cum_pow *= *cum_pow;
-		*cum_pow %= p;
-		if (*cum_pow == 1)
-			return (1);
+		if (*cum_pow != p - 1)
+		{
+			*cum_pow *= *cum_pow;
+			*cum_pow %= p;
+			if (*cum_pow == 1)
+				return (1);
+		}
+		else
+		{
+			*cum_pow = 1;
+		}
 	}
 
 	return (0);
